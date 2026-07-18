@@ -100,6 +100,7 @@ bd update <id> --claim
 git checkout master && git merge <type>/<id>-<desc>
 git branch -d <type>/<id>-<desc>
 bd close <id> --reason "..."
+bd dolt push   # sync beads DB to remote so all contributors see the closed state
 ```
 
 ### Closing an epic
@@ -111,6 +112,7 @@ git checkout master
 git merge feat/<epic-id>-<desc>
 bd close <epic-id> --reason "..."
 git branch -d feat/<epic-id>-<desc>
+bd dolt push   # sync beads DB to remote so all contributors see the closed state
 ```
 
 ### Branch cleanup
@@ -251,7 +253,7 @@ If missing, use the `update-config` skill to add this hook (warns when no beads 
 | Throwaway work | `bd wisp "..."` — no branch, no persistent issue |
 | Resume session | Parse ID from branch → `bd show <id>` → claim |
 | Child complete | Merge child branch → epic branch → `bd close <child-id>` |
-| Epic complete | All children closed → merge epic → master → `bd close <epic-id>` → `git branch -d` |
+| Epic complete | All children closed → merge epic → master → `bd close <epic-id>` → `git branch -d` → `bd dolt push` |
 | Worktree | `bd worktree create .worktrees/<name> --branch <type>/<id>-<desc>` |
 
 ## Common Mistakes
