@@ -5,6 +5,16 @@ description: Use when starting any work in a beads-tracked project, resuming aft
 
 # Beads Conventions
 
+## MANDATORY: Pre-Work Protocol
+
+**Before touching ANY file, running ANY git command, or making ANY change** — including docs, README edits, skill updates, and config changes — you MUST:
+
+1. Create or identify a beads issue for the work
+2. Create a branch matching the issue (or skip the branch only for out-of-repo work per the rules below)
+3. Claim the issue with `bd update <id> --claim`
+
+This is not optional. This is the entire point of this skill. Skipping it — even for "small" changes — defeats the workflow.
+
 ## Core Problem
 
 Beads issues are **project-wide**, not branch-scoped. `bd list` always shows all issues regardless of which git branch or worktree you're in. Without conventions, "pick up where we left off" is ambiguous and it's easy to work on the wrong feature, use the wrong issue type, or skip tracking entirely.
