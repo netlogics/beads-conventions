@@ -107,10 +107,42 @@ bd create --title="..." --type=<type> --priority=<level>
 git checkout master && git checkout -b <type>/<id>-<desc>
 bd update <id> --claim
 # ... work ...
-git checkout master && git merge <type>/<id>-<desc>
+```
+
+### Creating a Pull Request (Required)
+
+**After work is complete and tested**, push your branch and create a GitHub PR instead of merging directly to master:
+
+```bash
+# Push the branch to GitHub
+git push -u origin <type>/<id>-<desc>
+
+# Create a PR via GitHub CLI:
+gh pr create --title "<prefix>: <short description>" \
+  --body "Closes <id> — <description of changes>"
+
+# Or manually via GitHub web UI:
+# https://github.com/<owner>/<repo>/pull/new/<type>/<id>-<desc>
+```
+
+**Wait for human review and approval** before proceeding to merge. Do NOT merge the PR automatically.
+
+### After PR Approval
+
+Once approved and merged by a human:
+
+```bash
+# Update local master
+git checkout master && git pull --rebase
+
+# Delete your local branch
 git branch -d <type>/<id>-<desc>
-bd close <id> --reason "..."
-bd dolt push   # sync beads DB to remote so all contributors see the closed state
+
+# Close the beads issue
+bd close <id> --reason "<reason>"
+
+# Sync beads state to remote
+bd dolt push
 ```
 
 ### Closing an epic
@@ -262,8 +294,10 @@ If missing, use the `update-config` skill to add this hook (warns when no beads 
 | New standalone issue | `bd create --type=<type>` → branch from master → claim |
 | Throwaway work | `bd wisp "..."` — no branch, no persistent issue |
 | Resume session | Parse ID from branch → `bd show <id>` → claim |
-| Child complete | Merge child branch → epic branch → `bd close <child-id>` |
-| Epic complete | All children closed → merge epic → master → `bd close <epic-id>` → `git branch -d` → `bd dolt push` |
+| Work complete | `git push -u origin <type>/<id>-<desc>` → create GitHub PR → wait for approval |
+| After PR approved | Merge PR on GitHub → `git pull --rebase` → `git branch -d` → `bd close <id>` → `bd dolt push` |
+| Child complete | Push PR → wait approval → merge → `bd close <child-id>` |
+| Epic complete | All children closed → merge epic PR → `bd close <epic-id>` → `bd dolt push` |
 | Worktree | `bd worktree create .worktrees/<name> --branch <type>/<id>-<desc>` |
 
 ## Common Mistakes
@@ -274,6 +308,8 @@ If missing, use the `update-config` skill to add this hook (warns when no beads 
 - **Committing `issues.jsonl`** — it's a passive export; don't include it in workflow commits
 - **Working without a beads issue** — create the issue first; use `bd wisp` if it's truly throwaway
 - **Branch without issue ID** — rename with `git branch -m <old> <type>/<id>-<desc>`
-- **Leaving branches after merging** — delete with `git branch -d` immediately after every merge
+- **Merging directly to master** — always create a PR and wait for human review/approval first
+- **Closing beads issue before PR is merged** — close the issue AFTER the PR lands and is merged
+- **Leaving branches after merging** — delete with `git branch -d` immediately after the PR is merged
 - **Creating a branch for out-of-repo work** — if the work product is outside the repo (skills, global settings), skip the branch; the issue tracks it, the branch doesn't add value
 - **Raw `git worktree` instead of `bd worktree`** — misses beads database redirect setup
