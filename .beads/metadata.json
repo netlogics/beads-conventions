@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "beads_conventions",
+  "project_id": "079565b0-4e8f-4dce-8739-f66c0dcb3400"
+}
