@@ -117,15 +117,18 @@ bd update <id> --claim
 # Push the branch to GitHub
 git push -u origin <type>/<id>-<desc>
 
-# Create a PR via GitHub CLI:
+# Create a PR via GitHub CLI and assign to the current user:
+GITHUB_USER=$(gh api user --jq '.login')
 gh pr create --title "<prefix>: <short description>" \
-  --body "Closes <id> — <description of changes>"
+  --body "Closes <id> — <description of changes>" \
+  --assign "$GITHUB_USER"
 
 # Or manually via GitHub web UI:
 # https://github.com/<owner>/<repo>/pull/new/<type>/<id>-<desc>
+# Then assign the PR to yourself.
 ```
 
-**Wait for human review and approval** before proceeding to merge. Do NOT merge the PR automatically.
+**Wait for human review and approval** before proceeding to merge. Do NOT merge the PR automatically. The PR should be assigned to you (the current GitHub user) so reviewers know who to ping.
 
 ### After PR Approval
 
