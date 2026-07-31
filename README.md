@@ -36,6 +36,23 @@ Use what fits. Discard or adapt what doesn't.
 
 Copy `SKILL.md` to `~/.claude/skills/beads-conventions/SKILL.md`. Claude Code picks it up automatically from that directory.
 
+## Maintaining the skill
+
+When you need to change `SKILL.md`:
+
+1. **Create a beads issue** for the change (always — even for skill updates)
+2. **Create a branch**: `git checkout -b chore/<issue-id>-<desc>`
+3. **Claim the issue**: `bd update <issue-id> --claim`
+4. **Edit the source** `SKILL.md` (this repo)
+5. **Commit and push**, then create a **GitHub PR**
+6. **Wait for approval** before merging
+7. **After PR is merged**: sync to installed location
+   ```bash
+   cp SKILL.md ~/.agents/skills/beads-conventions/SKILL.md
+   ```
+
+The installed copy (`~/.agents/skills/` or `~/.claude/skills/`) should always be in sync with source. Never edit the installed copy directly — always edit the source, PR it, then sync.
+
 For the optional pre-work hook, see the **First-Time Project Setup** section in `SKILL.md`.
 
 ## Requirements
